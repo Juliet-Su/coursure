@@ -32,6 +32,12 @@ code{background:var(--panel);padding:1px 6px;border-radius:4px;font-size:.9em}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 figure img{display:block;width:100%;height:220px;object-fit:cover;object-position:top}
 figcaption{padding:8px 10px;font-size:.82rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0 8px}
+.col h3{margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 14px}
+.card h4{margin:0 0 8px;font-size:1.05rem;color:#fff}
+.card p{margin:0;max-width:none;color:#cfd3da;font-size:.95rem}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
 @media(max-width:700px){main{padding:24px 16px 60px}h1{font-size:1.6rem}}
 </style>
 </head>
@@ -139,18 +145,8 @@ figcaption{padding:8px 10px;font-size:.82rem;color:var(--muted)}
 <td>Не бачив правила. Форма вимагає ім&#39;я, email, текст від 250 знаків і три оцінки: загальну, «Curriculum», «Job support» (<a href="screens/04-switchup-write-desktop.png">скрін</a>).</td>
 </tr>
 </tbody></table></div>
-<h3>Три спільні патерни ринку</h3>
-<ol>
-<li><strong>Бал і кількість відгуків угорі.</strong> Чотири з п&#39;яти (vidhuk.ua, Rate My Professors, Course Report, SwitchUp) починають із середньої оцінки та числа відгуків; DOU показує лише кількість («23 відгуки»).</li>
-<li><strong>Читати можна без входу, писати з акаунтом і з порогом.</strong> На всіх п&#39;яти відгуки видно без входу. Форма на vidhuk.ua просить заголовок від 10 знаків і текст від 100, у SwitchUp текст від 250 знаків, у Course Report обов&#39;язковий вхід.</li>
-<li><strong>Кнопка «написати відгук» завжди на видноті.</strong> У шапці vidhuk.ua, біля балу на Rate My Professors, на сторінці Course Report і SwitchUp, плашка в DOU. Читачі водночас є потенційними авторами.</li>
-</ol>
-<h3>Три відмінності</h3>
-<ol>
-<li><strong>Підтвердження автора.</strong> Course Report показує «Verified via LinkedIn» й виключає заявки з балу. SwitchUp довіряє слову автора. vidhuk.ua анонімізує авторів як «Гість». DOU підтверджує акаунт, а не участь у курсі.</li>
-<li><strong>Структура відгуку.</strong> SwitchUp просить оцінки за категоріями (загальна, програма, підтримка з працевлаштуванням). vidhuk.ua пропонує вільний текст із необов&#39;язковими «плюсами й мінусами». DOU має довгі авторські розповіді без оцінок, які я помітив. Rate My Professors поєднує оцінку, складність і «would take again».</li>
-<li><strong>Що стоїть поруч із відгуками.</strong> Course Report і SwitchUp показують факти про школу (напрями, тривалість), vidhuk.ua і DOU не показують фактів про курс. Жоден не зіставляє заявлене з відгуками явно.</li>
-</ol>
+<div class="cols"><div class="col"><h3>Три спільні патерни ринку</h3><div class="card"><h4>Бал і кількість відгуків угорі</h4><p>Чотири з п&#39;яти (vidhuk.ua, Rate My Professors, Course Report, SwitchUp) починають із середньої оцінки та числа відгуків; DOU показує лише кількість («23 відгуки»).</p></div><div class="card"><h4>Читати можна без входу, писати з акаунтом і з порогом</h4><p>На всіх п&#39;яти відгуки видно без входу. Форма на vidhuk.ua просить заголовок від 10 знаків і текст від 100, у SwitchUp текст від 250 знаків, у Course Report обов&#39;язковий вхід.</p></div><div class="card"><h4>Кнопка «написати відгук» завжди на видноті</h4><p>У шапці vidhuk.ua, біля балу на Rate My Professors, на сторінці Course Report і SwitchUp, плашка в DOU. Читачі водночас є потенційними авторами.</p></div></div><div class="col"><h3>Три відмінності</h3><div class="card"><h4>Підтвердження автора</h4><p>Course Report показує «Verified via LinkedIn» й виключає заявки з балу. SwitchUp довіряє слову автора. vidhuk.ua анонімізує авторів як «Гість». DOU підтверджує акаунт, а не участь у курсі.</p></div><div class="card"><h4>Структура відгуку</h4><p>SwitchUp просить оцінки за категоріями (загальна, програма, підтримка з працевлаштуванням). vidhuk.ua пропонує вільний текст із необов&#39;язковими «плюсами й мінусами». DOU має довгі авторські розповіді без оцінок, які я помітив. Rate My Professors поєднує оцінку, складність і «would take again».</p></div><div class="card"><h4>Що стоїть поруч із відгуками</h4><p>Course Report і SwitchUp показують факти про школу (напрями, тривалість), vidhuk.ua і DOU не показують фактів про курс. Жоден не зіставляє заявлене з відгуками явно.</p></div></div></div>
+
 
 <h2 id="benchmark">2. БЕНЧМАРК</h2>
 <h3>Вимір</h3>
