@@ -42,6 +42,10 @@ table.score .s5{background:#2a7a4a}
 table.score .s0{background:#222733;color:#9aa1ae;font-weight:400}
 table.score td.avg:first-child{text-align:left;font-size:.88rem}
 table.score .avg{background:#151820;font-size:1rem}
+table.num th:first-child,table.num td:first-child{width:44px;min-width:0;text-align:center}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:600;color:#fff;margin-right:4px}
+.chip.ok{background:#2a7a4a}.chip.mid{background:#6e6329}.chip.bad{background:#7a2e3a}.chip.dim{background:#2b303b;color:#b8bdc8}.chip.grp{background:#232a3a;color:#9fc3ff;border:1px solid #33415c}
+td.con{border-left:3px solid #7a2e3a}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0 8px}
 .col h3{margin:0 0 14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 14px}
@@ -59,15 +63,68 @@ table.score .avg{background:#151820;font-size:1rem}
 <p>Зведення кроків 03–06 з <code>research/notes/</code>. Дата збору матеріалу: 2026-12-02.</p>
 <p><strong>Ключова задача:</strong> людина, яка вже вибрала курс і сумнівається, чи він вартий своєї ціни, має за кілька хвилин зрозуміти це зі слів тих, хто його проходив (<a href="../CLAUDE.md">CLAUDE.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a>).</p>
 <h2 id="sources">Звідки дані</h2>
-<ul>
-<li><strong>Власний акаунт:</strong> жодних даних. Теки <code>research/screens/own/</code> немає, і скрінів із вашого акаунта в дослідженні не використано.</li>
-<li><strong>Публічні сторінки:</strong> усе інше. Скріни зроблені без входу в акаунти й лежать у <code>research/screens/</code> (імена <code>04-…</code> і <code>05-…</code>); текстові джерела вказані посиланнями.</li>
-<li><strong>Позначка «дані не підтверджені»</strong> означає, що в зібраних джерелах підтвердження немає.</li>
-<li>Файли кроків: <a href="notes/03-competitors.md">03-competitors.md</a>, <a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a>.</li>
-</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Джерело</th>
+<th>Що це</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Власний акаунт</strong></td>
+<td>Жодних даних. Теки <code>research/screens/own/</code> немає, і скрінів із вашого акаунта в дослідженні не використано.</td>
+</tr>
+<tr>
+<td><strong>Публічні сторінки</strong></td>
+<td>Усе інше. Скріни зроблені без входу в акаунти й лежать у <code>research/screens/</code> (імена <code>04-…</code> і <code>05-…</code>); текстові джерела вказані посиланнями.</td>
+</tr>
+<tr>
+<td><strong>«Дані не підтверджені»</strong></td>
+<td>Позначка означає, що в зібраних джерелах підтвердження немає.</td>
+</tr>
+<tr>
+<td><strong>Файли кроків</strong></td>
+<td><a href="notes/03-competitors.md">03-competitors.md</a>, <a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a></td>
+</tr>
+</tbody></table></div>
 
 <h2 id="competitors">1. КОНКУРЕНТИ</h2>
-<p>Узято п&#39;ятьох із кроку 03 так, щоб були всі три групи: vidhuk.ua і DOU (хард), Rate My Professors (софт), Course Report і SwitchUp (аспірація). Trustpilot, Glassdoor і Udemy віддали автоматичному браузеру 403, їх не обходив (<a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/03-competitors.md">03-competitors.md</a>).</p>
+<p>Узято п&#39;ятьох із кроку 03 так, щоб були всі три групи (<a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/03-competitors.md">03-competitors.md</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Група</th>
+<th>Чому</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vidhuk.ua</td>
+<td><span class="chip grp">хард</span></td>
+<td>Єдиний український сайт зі сторінками про курси й школи, де відгуки читаються без входу</td>
+</tr>
+<tr>
+<td>DOU</td>
+<td><span class="chip grp">хард</span></td>
+<td>Еталон з брифу (jobs.dou.ua) і місце, де лежать відгуки про IT-школи</td>
+</tr>
+<tr>
+<td>Rate My Professors</td>
+<td><span class="chip grp">софт</span></td>
+<td>Та сама задача («чи варте навчання, судячи з відгуків тих, хто вчився») в іншому продукті</td>
+</tr>
+<tr>
+<td>Course Report</td>
+<td><span class="chip grp">аспірація</span></td>
+<td>Найближчий міжнародний аналог: відгуки про платні курси з позначкою перевірки автора</td>
+</tr>
+<tr>
+<td>SwitchUp</td>
+<td><span class="chip grp">аспірація</span></td>
+<td>Той самий ринок, інша модель довіри (публічна етика, оцінки за категоріями)</td>
+</tr>
+</tbody></table></div>
+<p>Trustpilot, Glassdoor і Udemy віддали автоматичному браузеру 403, їх не обходив, тому з софт-групи пройшов тільки Rate My Professors.</p>
 <h3>Матриця</h3>
 <p>Посилання «скрін» ведуть на файли в <code>research/screens/</code>.</p>
 <p>Перші п&#39;ять рядків — осі з брифу, останні чотири (з позначкою «наша вісь») — осі під наш продукт.</p>
@@ -161,7 +218,41 @@ table.score .avg{background:#151820;font-size:1rem}
 <h2 id="benchmark">2. БЕНЧМАРК</h2>
 <h3>Вимір</h3>
 <p><strong>Довіра: підтвердження, що відгук написав справжній учасник.</strong> Людина не бачить, чи відгук написав той, хто справді заплатив і пройшов курс, а не автор курсу, його друзі чи випадковий «Гість».</p>
-<p>Чому цей вимір найслабший: із п&#39;яти конкурентів перевірка автора є лише в Course Report («Verified via LinkedIn»); у vidhuk.ua автори «Гість», у SwitchUp статус студента заявлений самим автором, у DOU підтверджується акаунт, а не участь у курсі (<a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="screens/04-vidhuk-first-desktop.png">скрін vidhuk.ua</a>, <a href="screens/04-coursereport-first-desktop.png">скрін Course Report</a>, <a href="screens/04-switchup-write-desktop.png">скрін форми SwitchUp</a>).</p>
+<p>Чому цей вимір найслабший: перевірка автора є лише в Course Report.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Що з перевіркою автора відгуку</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vidhuk.ua</td>
+<td>Автори «Гість», підтвердження немає</td>
+<td><a href="screens/04-vidhuk-first-desktop.png">скрін</a>, <a href="notes/04-matrix.md">04-matrix.md</a></td>
+</tr>
+<tr>
+<td>DOU</td>
+<td>Підтверджується акаунт, а не участь у курсі</td>
+<td><a href="notes/04-matrix.md">04-matrix.md</a></td>
+</tr>
+<tr>
+<td>Rate My Professors</td>
+<td>Підтвердження авторів не видно</td>
+<td><a href="notes/04-matrix.md">04-matrix.md</a></td>
+</tr>
+<tr>
+<td>Course Report</td>
+<td>«Verified via LinkedIn» біля відгуку</td>
+<td><a href="screens/04-coursereport-first-desktop.png">скрін</a></td>
+</tr>
+<tr>
+<td>SwitchUp</td>
+<td>Статус студента заявлений самим автором</td>
+<td><a href="screens/04-switchup-write-desktop.png">скрін форми</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a></td>
+</tr>
+</tbody></table></div>
 <h3>Результат оцінки (8 критеріїв, шкала 1–5)</h3>
 <p>Шкала: 1 = немає, 3 = частково чи слабко, 5 = зроблено повністю й видно читачу. «н/д» = у відкритих джерелах підстав для оцінки немає.</p>
 <div class="tw"><table class="score">
@@ -250,30 +341,122 @@ table.score .avg{background:#151820;font-size:1rem}
 </tbody></table></div>
 <p>Оцінки суб&#39;єктивні: це інтерпретація відкритих джерел. Підстави й посилання для кожної оцінки: <a href="notes/05-benchmark.md">05-benchmark.md</a>. Стан Steam підтверджений скріном (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); для Booking.com, Airbnb і Amazon використано довідкові сторінки, а не самі сторінки відгуків (дані зі сторінок відгуків не підтверджені). Середнє Airbnb та Amazon рахується за наявними критеріями, тому порівнювати його з іншими обережно.</p>
 <h3>Топ-3 механізми для MVP</h3>
-<ol>
-<li><strong>Контекст досвіду біля кожного відгуку</strong> (Steam, Course Report, Airbnb). У Steam біля відгуку «hrs on record» і дата (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); у Course Report «Verified via LinkedIn», роль і рік (<a href="screens/04-coursereport-first-desktop.png">скрін</a>); Airbnb показує місто, дату й тривалість поїздки (<a href="https://www.airbnb.com/help/article/13">Airbnb Help</a>). Для нас: «підтверджений учасник», дата проходження.</li>
-<li><strong>Підтвердження окремо від допуску</strong> (Course Report, Steam). Course Report виключає заявників із загального балу («Overall ratings exclude applicant reviews», <a href="https://www.coursereport.com/schools/v-school">сторінка школи</a>). <strong>Рішення PM відрізняється:</strong> у нас підтвердження дає лише позначку й вищий порядок у стрічці, без ваги в рейтингу (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
-<li><strong>Автоматична перевірка з позначкою як результатом</strong> (Amazon «Verified Purchase» та «Vine Review», <a href="https://trustworthyshopping.aboutamazon.com/how-amazon-maintains-a-trusted-review-experience">Amazon</a>). Для нас: AI розбирає чек, лист, скрін кабінету, сертифікат чи договір і ставить позначку без черги модератора (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
-</ol>
+<div class="tw"><table class="num">
+<thead>
+<tr>
+<th>#</th>
+<th>Механізм</th>
+<th>Приклади в інших</th>
+<th>Для нас</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Контекст досвіду біля кожного відгуку</strong></td>
+<td><strong>Steam, Course Report, Airbnb.</strong> У Steam біля відгуку «hrs on record» і дата (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); у Course Report «Verified via LinkedIn», роль і рік (<a href="screens/04-coursereport-first-desktop.png">скрін</a>); Airbnb показує місто, дату й тривалість поїздки (<a href="https://www.airbnb.com/help/article/13">Airbnb Help</a>).</td>
+<td>«Підтверджений учасник» і дата проходження.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Підтвердження окремо від допуску</strong></td>
+<td><strong>Course Report, Steam.</strong> Course Report виключає заявників із загального балу («Overall ratings exclude applicant reviews», <a href="https://www.coursereport.com/schools/v-school">сторінка школи</a>).</td>
+<td><strong>Рішення PM відрізняється:</strong> підтвердження дає лише позначку й вищий порядок у стрічці, без ваги в рейтингу (<a href="../CLAUDE.md">CLAUDE.md</a>).</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Автоматична перевірка з позначкою як результатом</strong></td>
+<td><strong>Amazon:</strong> «Verified Purchase» та «Vine Review» (<a href="https://trustworthyshopping.aboutamazon.com/how-amazon-maintains-a-trusted-review-experience">Amazon</a>).</td>
+<td>AI розбирає чек, лист, скрін кабінету, сертифікат чи договір і ставить позначку без черги модератора (<a href="../CLAUDE.md">CLAUDE.md</a>).</td>
+</tr>
+</tbody></table></div>
 <p>Примітка. У <a href="notes/05-benchmark.md">05-benchmark.md</a> третім механізмом названо розкриття стимулу («безкоштовно чи за відгук»), але PM його відхилив: в українських реаліях курси за великі гроші майже не віддають безкоштовно чи за відгук (<a href="../CLAUDE.md">CLAUDE.md</a>). Тому замість нього тут механізм автоматичної перевірки, який випливає з рішення PM і з прикладу Amazon.</p>
 <h3>Один механізм, який не спрацює</h3>
-<p><strong>Booking.com: «відгук лише тим, хто купив через нас».</strong> У нас немає даних про покупку: курси продаються на сайтах авторів, а платформа не торгує (<a href="https://www.booking.com/reviews.html">Booking.com reviews</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>). Жорсткий допуск також суперечить брифу, де непідтверджені відгуки теж показуються.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Механізм, який не спрацює</th>
+<th>Чому не спрацює</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Booking.com: «відгук лише тим, хто купив через нас»</strong> (<a href="https://www.booking.com/reviews.html">Booking.com reviews</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>)</td>
+<td class="con"><strong>Немає даних про покупку:</strong> курси продаються на сайтах авторів, а платформа не торгує.<br><strong>Суперечить брифу:</strong> непідтверджені відгуки теж показуються.</td>
+</tr>
+</tbody></table></div>
 
 <h2 id="patterns">3. ПАТЕРНИ</h2>
 <p><strong>Обраний патерн: П1, стрічка відгуків із підсумком угорі.</strong> Бал, кількість відгуків і розподіл оцінок угорі, нижче одна стрічка живих відгуків із фільтрами й сортуванням (<a href="notes/06-patterns.md">06-patterns.md</a>).</p>
-<p>Чому саме він під наш контекст:</p>
-<ol>
-<li><strong>Це головна цінність продукту.</strong> За брифом головна цінність у живих відгуках, а розрив між заявленим і реальним допоміжний (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
-<li><strong>Працює від першого відгуку.</strong> PM вирішив показувати рейтинг навіть за один відгук (<a href="../CLAUDE.md">CLAUDE.md</a>); тематичні зрізи, оцінки за категоріями й фільтр «схожі на мене» потребують масиву відгуків (<a href="notes/06-patterns.md">06-patterns.md</a>).</li>
-<li><strong>Підходить для телефона з Instagram.</strong> Одна колонка, бал, фільтр «лише підтверджені» й сортування. Конкуренти на мобільному часто слабкі: у vidhuk.ua на першому екрані немає відгуків (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>), у SwitchUp блок з оцінкою вилазить за край картки (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</li>
-</ol>
-<p>Другий за умови: П2, тематичний зріз, коли на курсі накопичиться 15–20 і більше відгуків і кожна тема підкріплена цитатою з підтвердженого відгуку. Цей поріг орієнтовний, дані про реальний обсяг відгуків на українських курсах не підтверджені.
-Не підходить: П3, скоркард за категоріями. Бриф виключає числові поля, довша форма знижує кількість відгуків (<a href="notes/06-patterns.md">06-patterns.md</a>, <a href="../CLAUDE.md">CLAUDE.md</a>).</p>
-<p>Приклади П2 (Amazon «Customers say»), П5 (Rotten Tomatoes) та оцінок за категоріями в готельних сервісах узято із загального знання, перевірки в цьому дослідженні немає: дані не підтверджені (<a href="notes/06-patterns.md">06-patterns.md</a>).</p>
+<h4>Чому саме він під наш контекст</h4>
+<div class="tw"><table class="num">
+<thead>
+<tr>
+<th>#</th>
+<th>Причина</th>
+<th>Підстава</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Це головна цінність продукту.</strong></td>
+<td>За брифом головна цінність у живих відгуках, а розрив між заявленим і реальним допоміжний (<a href="../CLAUDE.md">CLAUDE.md</a>).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Працює від першого відгуку.</strong></td>
+<td>PM вирішив показувати рейтинг навіть за один відгук (<a href="../CLAUDE.md">CLAUDE.md</a>); тематичні зрізи, оцінки за категоріями й фільтр «схожі на мене» потребують масиву відгуків (<a href="notes/06-patterns.md">06-patterns.md</a>).</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Підходить для телефона з Instagram.</strong></td>
+<td>Одна колонка, бал, фільтр «лише підтверджені» й сортування. Конкуренти на мобільному часто слабкі: у vidhuk.ua на першому екрані немає відгуків (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>), у SwitchUp блок з оцінкою вилазить за край картки (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</td>
+</tr>
+</tbody></table></div>
+<h4>Усі п&#39;ять патернів поруч</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Патерн</th>
+<th>Коли підходить</th>
+<th>Коли ламається</th>
+<th>Для нас</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>П1. Стрічка відгуків із підсумком угорі</strong></td>
+<td>Від одного до сотень відгуків; довіра будується на живих людях, а не на алгоритмі</td>
+<td>Відгуків сотні й читач тоне в стрічці; перші відгуки випадково однобокі</td>
+<td><span class="chip ok">Обраний</span>  Три причини вище</td>
+</tr>
+<tr>
+<td><strong>П2. Тематичний зріз</strong></td>
+<td>Відгуків багато (орієнтовно від кількох десятків), потрібна швидка суть</td>
+<td>Відгуків мало; AI-підсумок без цитат; дрібний важливий факт губиться серед тем</td>
+<td><span class="chip mid">Другий</span> За умови: на курсі 15–20 і більше відгуків, кожна тема з цитатою з підтвердженого відгуку. Поріг орієнтовний, дані про реальний обсяг відгуків на українських курсах не підтверджені</td>
+</tr>
+<tr>
+<td><strong>П3. Скоркард за категоріями</strong></td>
+<td>Багато відгуків, продукт розкладається на складові, порівнюють кілька варіантів</td>
+<td>Відгуків мало (середні за категорією нічого не кажуть); форма довшає й падає конверсія</td>
+<td><span class="chip bad">Не підходить</span>  Бриф виключає числові поля, довша форма знижує кількість відгуків (<a href="../CLAUDE.md">CLAUDE.md</a>)</td>
+</tr>
+<tr>
+<td><strong>П4. «Схожі на мене»</strong></td>
+<td>Аудиторія різнорідна, відгуків багато</td>
+<td>Відгуків мало й фільтр дає нуль результатів; потрібне поле «мета» у формі</td>
+<td><span class="chip dim">Не обраний</span>  Можна повернутися, коли відгуків побільшає</td>
+</tr>
+<tr>
+<td><strong>П5. Заява проти досвіду</strong></td>
+<td>Є чіткі порівнювані заяви; відгуки містять відповідні дані</td>
+<td>Відгуки вільним текстом не відповідають на кожну заяву; потрібні числові поля</td>
+<td><span class="chip bad">У повній формі не підходить</span>  Легка форма (картка заявлених фактів поруч зі стрічкою) уже в брифі</td>
+</tr>
+</tbody></table></div>
+<p>Джерело таблиці: <a href="notes/06-patterns.md">06-patterns.md</a>. Приклади П2 (Amazon «Customers say»), П5 (Rotten Tomatoes) та оцінок за категоріями в готельних сервісах узято із загального знання, перевірки в цьому дослідженні немає: дані не підтверджені.</p>
 
 <h2 id="conclusions">4. ВИСНОВКИ</h2>
 <p>Для кожної прогалини: гіпотеза (не перевірена на користувачах) і розділ вище, з якого вона випливає.</p>
-<div class="tw"><table>
+<div class="tw"><table class="num">
 <thead>
 <tr>
 <th>#</th>
