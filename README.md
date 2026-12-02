@@ -19,4 +19,4 @@
 
 Тут з'являтимуться посилання на нові артефакти репо.
 
-Репо: https://github.com/Juliet-Su/chesnyi-kurs · Сайт: https://juliet-su.github.io/chesnyi-kurs/
+Репо: https://github.com/Juliet-Su/coursure · Сайт: https://juliet-su.github.io/coursure/
