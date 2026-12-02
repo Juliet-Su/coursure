@@ -3,5 +3,8 @@
 // Вузол-гілка:     { branch: "Назва гілки", pages: [ ...сторінки ] }
 // Гілка з'являється разом зі своєю першою сторінкою. Тут лише сторінки, які вже існують.
 window.NAV_TREE = [
-  { title: "Старт", path: "index.html" }
+  { title: "Старт", path: "index.html" },
+  { branch: "Ресерч", pages: [
+    { title: "Ресерч: зведення", path: "research/research.html" }
+  ] }
 ];

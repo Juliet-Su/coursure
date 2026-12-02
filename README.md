@@ -16,6 +16,11 @@
 - [_nav/tree.js](_nav/tree.js) — дерево сторінок навігатора
 - [research/](research/) — дослідження
 - [research/screens/](research/screens/) — екрани
+- [research/notes/03-competitors.md](research/notes/03-competitors.md) — конкуренти: хард, софт, аспіраційні
+- [research/notes/04-matrix.md](research/notes/04-matrix.md) — матриця п'яти конкурентів (скріни в research/screens/)
+- [research/notes/05-benchmark.md](research/notes/05-benchmark.md) — бенчмарк: підтвердження, що відгук від справжнього учасника
+- [research/notes/06-patterns.md](research/notes/06-patterns.md) — п'ять UX-патернів для ключової задачі й вибір
+- [research/research.md](research/research.md) і [research/research.html](research/research.html) — зведення кроків 03–06: конкуренти, бенчмарк, патерни, висновки
 
 Тут з'являтимуться посилання на нові артефакти репо.
 

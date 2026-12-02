@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ресерч: Чесний курс</title>
+<style>
+:root{--bg:#0e1013;--panel:#151820;--line:#262b36;--text:#e6e8ec;--muted:#9aa1ae;--accent:#7cb7ff}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 28px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.5rem;margin:56px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:28px 0 10px}
+p,li{max-width:78ch}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{color:#fff}
+.lead{color:var(--muted);margin:0 0 22px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.toc a{border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;color:var(--text);font-size:.9rem}
+.toc a:hover{border-color:var(--accent);text-decoration:none}
+.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem;line-height:1.5}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel);color:#fff;font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td:first-child{color:#fff;min-width:120px}
+code{background:var(--panel);padding:1px 6px;border-radius:4px;font-size:.9em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:14px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:220px;object-fit:cover;object-position:top}
+figcaption{padding:8px 10px;font-size:.82rem;color:var(--muted)}
+@media(max-width:700px){main{padding:24px 16px 60px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Дослідження: Чесний курс</h1>
+<p class="lead">Зведення кроків 03–06. Повний текст із джерелами: <a href="research.md">research.md</a>.</p>
+<nav class="toc"><a href="#competitors">Конкуренти</a><a href="#benchmark">Бенчмарк</a><a href="#patterns">Патерни</a><a href="#conclusions">Висновки</a><a href="#screens">Скріни</a></nav>
+<p>Зведення кроків 03–06 з <code>research/notes/</code>. Дата збору матеріалу: 2026-12-02.</p>
+<p><strong>Ключова задача:</strong> людина, яка вже вибрала курс і сумнівається, чи він вартий своєї ціни, має за кілька хвилин зрозуміти це зі слів тих, хто його проходив (<a href="../CLAUDE.md">CLAUDE.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a>).</p>
+<h2 id="sources">Звідки дані</h2>
+<ul>
+<li><strong>Власний акаунт:</strong> жодних даних. Теки <code>research/screens/own/</code> немає, і скрінів із вашого акаунта в дослідженні не використано.</li>
+<li><strong>Публічні сторінки:</strong> усе інше. Скріни зроблені без входу в акаунти й лежать у <code>research/screens/</code> (імена <code>04-…</code> і <code>05-…</code>); текстові джерела вказані посиланнями.</li>
+<li><strong>Позначка «дані не підтверджені»</strong> означає, що в зібраних джерелах підтвердження немає.</li>
+<li>Файли кроків: <a href="notes/03-competitors.md">03-competitors.md</a>, <a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a>.</li>
+</ul>
+
+<h2 id="competitors">1. КОНКУРЕНТИ</h2>
+<p>Узято п&#39;ятьох із кроку 03 так, щоб були всі три групи: vidhuk.ua і DOU (хард), Rate My Professors (софт), Course Report і SwitchUp (аспірація). Trustpilot, Glassdoor і Udemy віддали автоматичному браузеру 403, їх не обходив (<a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/03-competitors.md">03-competitors.md</a>).</p>
+<h3>Матриця</h3>
+<p>Посилання «скрін» ведуть на файли в <code>research/screens/</code>.</p>
+<h3>Осі за брифом</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Вісь</th>
+<th>vidhuk.ua</th>
+<th>DOU</th>
+<th>Rate My Professors</th>
+<th>Course Report</th>
+<th>SwitchUp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Що видно на першому екрані</strong></td>
+<td>На мобільному: шапка з червоною кнопкою «Написати відгук», назва, оцінка 5.0 і «7 відгуків», велика діаграма з одним кольором, меню розділів сайту. Самих відгуків на першому екрані немає (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>).</td>
+<td>Шапка сайту з навігацією, картка компанії (назва, розмір, місто, сайт), вкладки, заголовок «23 відгуки», жовта плашка про підтверджений акаунт, початок першого відгуку (<a href="screens/04-dou-first-mobile.png">скрін</a>).</td>
+<td>Оцінка 4.8/5 на «415 ratings», ім&#39;я викладача, кафедра, «98% would take again», складність 3.4, кнопки Rate і Compare, початок розподілу оцінок (<a href="screens/04-rmp-first-mobile.png">скрін</a>).</td>
+<td>Назва, середня оцінка 4.68 і «67 Reviews, 4 Courses», опис, кнопка Save, у другій картці локація, напрями, позначки «Guarantees Job / Job Assistance» й кнопка «Visit V School» (<a href="screens/04-coursereport-first-mobile.png">скрін</a>).</td>
+<td>Реклама «Not Sure Where to Apply? GET MATCHED», картка школи; на 390 px блок з оцінкою 4.97 і «2862 reviews» вилазить за правий край картки (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</td>
+</tr>
+<tr>
+<td><strong>Ключова задача: оцінити курс перед покупкою</strong></td>
+<td>Відкрити сторінку школи, прокрутити до відгуків; у меню на першому екрані розділ «Подробнее» з переходами по сайту (<a href="screens/04-vidhuk-first-desktop.png">скрін</a>, <a href="https://www.vidhuk.ua/reskill-ua">текст</a>). Відгуки без структури: заголовок і вільний текст.</td>
+<td>Відкрити вкладку «Відгуки» компанії, читати стрічку довгих відгуків. Фільтрів у перших екранах не бачив (<a href="screens/04-dou-first-desktop.png">скрін</a>).</td>
+<td>Читати розподіл оцінок, потім стрічку: у кожного відгуку курс (код), дата, «Would take again», оцінка й складність (<a href="https://www.ratemyprofessors.com/professor/1860382">текст</a>).</td>
+<td>Фільтри відгуків: за курсом, «Verified», «Anonymous»; сортування «Recommended / Most Recent / Most Helpful» (<a href="screens/04-coursereport-first-desktop.png">скрін</a>, <a href="https://www.coursereport.com/schools/v-school">текст</a>).</td>
+<td>Рейтинг школи, список курсів із тривалістю, потім відгуки (<a href="https://www.switchup.org/bootcamps/le-wagon">текст</a>, <a href="screens/04-switchup-first-desktop.png">скрін</a>).</td>
+</tr>
+<tr>
+<td><strong>Довіра й чіткість: чи видно одразу</strong></td>
+<td>Частково. Бал і кількість видно одразу, але 7 відгуків з оцінкою 5.0 та автори «Гість» не дають підстав довіряти. Підтвердження участі не видно (<a href="https://www.vidhuk.ua/reskill-ua">текст</a>).</td>
+<td>Частково. Плашка «Залишити відгук можна з підтвердженим акаунтом» на першому екрані, автор з іменем і фото. Чіткого підсумку («варто чи ні») немає (<a href="screens/04-dou-first-mobile.png">скрін</a>).</td>
+<td>Так, швидко: бал, відсоток «would take again», складність, розподіл. Підтвердження авторів не видно (<a href="screens/04-rmp-first-mobile.png">скрін</a>).</td>
+<td>Так, найсильніше: на сторінці написано, що школа не може платити за зміну чи видалення відгуків, у відгуку «Verified via LinkedIn», роль («Graduate») і рік, а в загальному балі заявки (applicants) не враховано (<a href="https://www.coursereport.com/schools/v-school">текст</a>). Це видно під першим екраном, не на ньому.</td>
+<td>Частково. Число «verified» відгуків на головній (<a href="https://www.switchup.org/">текст</a>); на мобільному сторінка школи зламана візуально, що підриває довіру (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</td>
+</tr>
+<tr>
+<td><strong>Як задача завершується</strong></td>
+<td>Рішення залишається читачу: підсумку немає, є кнопка «Написати отзыв» і підписка (<a href="screens/04-vidhuk-first-desktop.png">скрін</a>).</td>
+<td>Підсумкового висновку («варто чи ні») не бачив: це стрічка відгуків, яку читач гортає сам (<a href="https://jobs.dou.ua/companies/foxminded/reviews/">текст</a>).</td>
+<td>Читач бачить бал і «would take again»; дії: Rate і Compare (<a href="screens/04-rmp-first-desktop.png">скрін</a>).</td>
+<td>Читач іде на сайт школи («Visit V School»), зберігає школу (Save) або натискає «Get Matched» (<a href="screens/04-coursereport-first-desktop.png">скрін</a>).</td>
+<td>«Get Matched» (реклама) і «Write a review» (<a href="screens/04-switchup-first-desktop.png">скрін</a>).</td>
+</tr>
+<tr>
+<td><strong>Мова інтерфейсу</strong></td>
+<td>Російська за замовчуванням із перемикачем РУС/УКР у шапці, відгуки читачів українською (<a href="https://www.vidhuk.ua/reskill-ua">текст</a>).</td>
+<td>Українська (<a href="screens/04-dou-first-mobile.png">скрін</a>).</td>
+<td>Англійська (<a href="screens/04-rmp-first-mobile.png">скрін</a>).</td>
+<td>Англійська (<a href="screens/04-coursereport-first-mobile.png">скрін</a>).</td>
+<td>Англійська (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</td>
+</tr>
+</tbody></table></div>
+<h3>Осі під наш продукт (додані мною)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Вісь</th>
+<th>vidhuk.ua</th>
+<th>DOU</th>
+<th>Rate My Professors</th>
+<th>Course Report</th>
+<th>SwitchUp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Заявлене автором поруч із відгуками</strong></td>
+<td>Ні: фактів про курс немає, лише опис школи в бічній колонці (<a href="screens/04-vidhuk-first-desktop.png">скрін</a>).</td>
+<td>Лише картка компанії (розмір, місто, сайт), курсових фактів немає (<a href="screens/04-dou-first-desktop.png">скрін</a>).</td>
+<td>Не стосується: факти про викладача (кафедра, університет) без «заявленого» (<a href="screens/04-rmp-first-desktop.png">скрін</a>).</td>
+<td>Так, частково: напрями, локація, позначки «Guarantees Job» і «Job Assistance» на одній сторінці з відгуками, але без зіставлення з відгуками (<a href="screens/04-coursereport-first-desktop.png">скрін</a>).</td>
+<td>Так, частково: список курсів із тривалістю («8 weeks») над відгуками, без зіставлення (<a href="https://www.switchup.org/bootcamps/le-wagon">текст</a>).</td>
+</tr>
+<tr>
+<td><strong>Позначка «підтверджений учасник»</strong></td>
+<td>Ні, автори «Гість» (<a href="https://www.vidhuk.ua/reskill-ua">текст</a>).</td>
+<td>Підтверджений акаунт потрібен для відгуку, але це не підтвердження проходження курсу (<a href="https://jobs.dou.ua/companies/foxminded/reviews/">текст</a>).</td>
+<td>Не бачив.</td>
+<td>Так: «Verified via LinkedIn», роль і рік випуску (<a href="https://www.coursereport.com/schools/v-school">текст</a>).</td>
+<td>Автор сам відмічає «Current Student / Alum» і вказує рік; доказу в формі немає (<a href="screens/04-switchup-write-desktop.png">скрін</a>).</td>
+</tr>
+<tr>
+<td><strong>Читання без входу</strong></td>
+<td>Так (<a href="https://www.vidhuk.ua/reskill-ua">текст</a>).</td>
+<td>Так (<a href="https://jobs.dou.ua/companies/foxminded/reviews/">текст</a>).</td>
+<td>Так, відгуки в стрічці (<a href="https://www.ratemyprofessors.com/professor/1860382">текст</a>).</td>
+<td>Так (<a href="https://www.coursereport.com/schools/v-school">текст</a>).</td>
+<td>Так (<a href="https://www.switchup.org/bootcamps/le-wagon">текст</a>).</td>
+</tr>
+<tr>
+<td><strong>Один акаунт — один відгук</strong></td>
+<td>Не бачив правила. Форма відкривається як модальне вікно; я її не надсилав (<a href="screens/04-vidhuk-write-desktop.png">скрін</a>).</td>
+<td>Відгук тільки від підтвердженого акаунта; обмеження на кількість не бачив. Доступ обмежений: форма за входом.</td>
+<td>Доступ обмежений: форму не відкривав.</td>
+<td>У правилах: «Duplicate reviews are deleted»; надіслати відгук можна лише після входу («You must log in to submit a review») (<a href="screens/04-coursereport-write-desktop.png">скрін</a>).</td>
+<td>Не бачив правила. Форма вимагає ім&#39;я, email, текст від 250 знаків і три оцінки: загальну, «Curriculum», «Job support» (<a href="screens/04-switchup-write-desktop.png">скрін</a>).</td>
+</tr>
+</tbody></table></div>
+<h2 id="">Три спільні патерни ринку</h2>
+<ol>
+<li><strong>Бал і кількість відгуків угорі.</strong> Чотири з п&#39;яти (vidhuk.ua, Rate My Professors, Course Report, SwitchUp) починають із середньої оцінки та числа відгуків; DOU показує лише кількість («23 відгуки»).</li>
+<li><strong>Читати можна без входу, писати з акаунтом і з порогом.</strong> На всіх п&#39;яти відгуки видно без входу. Форма на vidhuk.ua просить заголовок від 10 знаків і текст від 100, у SwitchUp текст від 250 знаків, у Course Report обов&#39;язковий вхід.</li>
+<li><strong>Кнопка «написати відгук» завжди на видноті.</strong> У шапці vidhuk.ua, біля балу на Rate My Professors, на сторінці Course Report і SwitchUp, плашка в DOU. Читачі водночас є потенційними авторами.</li>
+</ol>
+<h2 id="">Три відмінності</h2>
+<ol>
+<li><strong>Підтвердження автора.</strong> Course Report показує «Verified via LinkedIn» й виключає заявки з балу. SwitchUp довіряє слову автора. vidhuk.ua анонімізує авторів як «Гість». DOU підтверджує акаунт, а не участь у курсі.</li>
+<li><strong>Структура відгуку.</strong> SwitchUp просить оцінки за категоріями (загальна, програма, підтримка з працевлаштуванням). vidhuk.ua пропонує вільний текст із необов&#39;язковими «плюсами й мінусами». DOU має довгі авторські розповіді без оцінок, які я помітив. Rate My Professors поєднує оцінку, складність і «would take again».</li>
+<li><strong>Що стоїть поруч із відгуками.</strong> Course Report і SwitchUp показують факти про школу (напрями, тривалість), vidhuk.ua і DOU не показують фактів про курс. Жоден не зіставляє заявлене з відгуками явно.</li>
+</ol>
+
+<h2 id="benchmark">2. БЕНЧМАРК</h2>
+<h3>Вимір</h3>
+<p><strong>Довіра: підтвердження, що відгук написав справжній учасник.</strong> Людина не бачить, чи відгук написав той, хто справді заплатив і пройшов курс, а не автор курсу, його друзі чи випадковий «Гість».</p>
+<p>Чому цей вимір найслабший: із п&#39;яти конкурентів перевірка автора є лише в Course Report («Verified via LinkedIn»); у vidhuk.ua автори «Гість», у SwitchUp статус студента заявлений самим автором, у DOU підтверджується акаунт, а не участь у курсі (<a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="screens/04-vidhuk-first-desktop.png">скрін vidhuk.ua</a>, <a href="screens/04-coursereport-first-desktop.png">скрін Course Report</a>, <a href="screens/04-switchup-write-desktop.png">скрін форми SwitchUp</a>).</p>
+<h3>Результат оцінки (8 критеріїв, шкала 1–5)</h3>
+<p>Steam 4.4, Airbnb 4.3 (6 із 8 критеріїв), Booking.com 3.8, Course Report 3.8, Amazon 3.4 (7 із 8). Оцінки суб&#39;єктивні: це інтерпретація відкритих джерел (<a href="notes/05-benchmark.md">05-benchmark.md</a>). Стан Steam підтверджений скріном (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); для Booking.com, Airbnb і Amazon використано довідкові сторінки, а не самі сторінки відгуків (дані зі сторінок відгуків не підтверджені).</p>
+<h3>Топ-3 механізми для MVP</h3>
+<ol>
+<li><strong>Контекст досвіду біля кожного відгуку</strong> (Steam, Course Report, Airbnb). У Steam біля відгуку «hrs on record» і дата (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); у Course Report «Verified via LinkedIn», роль і рік (<a href="screens/04-coursereport-first-desktop.png">скрін</a>); Airbnb показує місто, дату й тривалість поїздки (<a href="https://www.airbnb.com/help/article/13">Airbnb Help</a>). Для нас: «підтверджений учасник», дата проходження.</li>
+<li><strong>Підтвердження окремо від допуску</strong> (Course Report, Steam). Course Report виключає заявників із загального балу («Overall ratings exclude applicant reviews», <a href="https://www.coursereport.com/schools/v-school">сторінка школи</a>). <strong>Рішення PM відрізняється:</strong> у нас підтвердження дає лише позначку й вищий порядок у стрічці, без ваги в рейтингу (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
+<li><strong>Автоматична перевірка з позначкою як результатом</strong> (Amazon «Verified Purchase» та «Vine Review», <a href="https://trustworthyshopping.aboutamazon.com/how-amazon-maintains-a-trusted-review-experience">Amazon</a>). Для нас: AI розбирає чек, лист, скрін кабінету, сертифікат чи договір і ставить позначку без черги модератора (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
+</ol>
+<p>Примітка. У <a href="notes/05-benchmark.md">05-benchmark.md</a> третім механізмом названо розкриття стимулу («безкоштовно чи за відгук»), але PM його відхилив: в українських реаліях курси за великі гроші майже не віддають безкоштовно чи за відгук (<a href="../CLAUDE.md">CLAUDE.md</a>). Тому замість нього тут механізм автоматичної перевірки, який випливає з рішення PM і з прикладу Amazon.</p>
+<h3>Один механізм, який не спрацює</h3>
+<p><strong>Booking.com: «відгук лише тим, хто купив через нас».</strong> У нас немає даних про покупку: курси продаються на сайтах авторів, а платформа не торгує (<a href="https://www.booking.com/reviews.html">Booking.com reviews</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>). Жорсткий допуск також суперечить брифу, де непідтверджені відгуки теж показуються.</p>
+
+<h2 id="patterns">3. ПАТЕРНИ</h2>
+<p><strong>Обраний патерн: П1, стрічка відгуків із підсумком угорі.</strong> Бал, кількість відгуків і розподіл оцінок угорі, нижче одна стрічка живих відгуків із фільтрами й сортуванням (<a href="notes/06-patterns.md">06-patterns.md</a>).</p>
+<p>Чому саме він під наш контекст:</p>
+<ol>
+<li><strong>Це головна цінність продукту.</strong> За брифом головна цінність у живих відгуках, а розрив між заявленим і реальним допоміжний (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
+<li><strong>Працює від першого відгуку.</strong> PM вирішив показувати рейтинг навіть за один відгук (<a href="../CLAUDE.md">CLAUDE.md</a>); тематичні зрізи, оцінки за категоріями й фільтр «схожі на мене» потребують масиву відгуків (<a href="notes/06-patterns.md">06-patterns.md</a>).</li>
+<li><strong>Підходить для телефона з Instagram.</strong> Одна колонка, бал, фільтр «лише підтверджені» й сортування. Конкуренти на мобільному часто слабкі: у vidhuk.ua на першому екрані немає відгуків (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>), у SwitchUp блок з оцінкою вилазить за край картки (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</li>
+</ol>
+<p>Другий за умови: П2, тематичний зріз, коли на курсі накопичиться 15–20 і більше відгуків і кожна тема підкріплена цитатою з підтвердженого відгуку. Цей поріг орієнтовний, дані про реальний обсяг відгуків на українських курсах не підтверджені.
+Не підходить: П3, скоркард за категоріями. Бриф виключає числові поля, довша форма знижує кількість відгуків (<a href="notes/06-patterns.md">06-patterns.md</a>, <a href="../CLAUDE.md">CLAUDE.md</a>).</p>
+<p>Приклади П2 (Amazon «Customers say»), П5 (Rotten Tomatoes) та оцінок за категоріями в готельних сервісах узято із загального знання, перевірки в цьому дослідженні немає: дані не підтверджені (<a href="notes/06-patterns.md">06-patterns.md</a>).</p>
+
+<h2 id="conclusions">4. ВИСНОВКИ</h2>
+<p>Для кожної прогалини: гіпотеза (не перевірена на користувачах) і розділ вище, з якого вона випливає.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Прогалина</th>
+<th>Гіпотеза</th>
+<th>Розділ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>На українському ринку немає перевірки, що відгук написав учасник курсу. У vidhuk.ua автори «Гість» (<a href="https://www.vidhuk.ua/reskill-ua">текст</a>), DOU перевіряє акаунт, а не участь (<a href="https://jobs.dou.ua/companies/foxminded/reviews/">DOU</a>).</td>
+<td>Позначка «підтверджений учасник» біля відгуку й вищий порядок у стрічці підвищить довіру читача до відгуків.</td>
+<td>БЕНЧМАРК, КОНКУРЕНТИ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Рейтинг на малій вибірці виглядає переконливо, хоча нічого не доводить: 5.0 на 7 відгуках у ReSkill UA (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>).</td>
+<td>Якщо поряд із балом показувати кількість відгуків і їхню частку підтверджених, читач сам оцінить вагу цифри без порогу «замало відгуків». PM вирішив показувати бал навіть за один відгук (<a href="../CLAUDE.md">CLAUDE.md</a>).</td>
+<td>КОНКУРЕНТИ, БЕНЧМАРК</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Заявлене автором і відгуки ніде не зіставляються: Course Report і SwitchUp ставлять факти про школу на ту саму сторінку, але не порівнюють (<a href="screens/04-coursereport-first-desktop.png">скрін</a>).</td>
+<td>Компактна картка з 5–6 заявленими фактами поруч зі стрічкою дає людині мінімально потрібну точку відліку. Чи достатньо цього, щоб людина відчула «розрив», дані не підтверджені.</td>
+<td>КОНКУРЕНТИ, ПАТЕРНИ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Відгуки про курси блогерів в Україні розкидані по сайтах без структури (vidhuk.ua: заголовок і вільний текст, <a href="screens/04-vidhuk-write-desktop.png">скрін</a>).</td>
+<td>Три поля відгуку («що сподобалось», «що розчарувало», «підсумок для інших») і дата проходження зроблять відгуки зіставними й швидшими для читання.</td>
+<td>КОНКУРЕНТИ, ПАТЕРНИ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Мобільний досвід конкурентів слабкий: у vidhuk.ua відгуків немає на першому екрані (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>), у SwitchUp зламана розкладка на 390 px (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</td>
+<td>Mobile-first сторінка курсу з балом і першими відгуками на першому екрані дасть перевагу для аудиторії з Instagram.</td>
+<td>КОНКУРЕНТИ, ПАТЕРНИ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Інтерфейс vidhuk.ua за замовчуванням російський із перемикачем РУС/УКР (<a href="https://www.vidhuk.ua/reskill-ua">текст</a>).</td>
+<td>Повністю український інтерфейс стане невеликою, але помітною перевагою. Наскільки це важливо для аудиторії, дані не підтверджені.</td>
+<td>КОНКУРЕНТИ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Читання без входу на всіх п&#39;яти перевірених конкурентах відкрите (<a href="notes/04-matrix.md">04-matrix.md</a>); стіну входу, як у Glassdoor, ми не копіюємо, але на Glassdoor це не перевірено (403).</td>
+<td>Відкриті відгуки без входу потрібні, щоб людина з Instagram дійшла до рішення за хвилини. Дані про Glassdoor не підтверджені.</td>
+<td>КОНКУРЕНТИ, ПАТЕРНИ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>У нас немає даних про покупки: платформа не торгує курсами й не бачить покупок, тож жорсткий допуск, як у Booking.com, недоступний (<a href="notes/05-benchmark.md">05-benchmark.md</a>).</td>
+<td>Автоматичний розбір доказів (чек, лист, скрін кабінету, сертифікат, договір) дасть підтвердження без черги модератора. Точність і частка підроблених доказів дані не підтверджені.</td>
+<td>БЕНЧМАРК</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Дослідження не охоплювало поведінку самої аудиторії: інтерв&#39;ю й тестів із користувачами немає, ринок оглянуто за відкритими сторінками, App Store і Google Play не збирались (<a href="notes/04-matrix.md">04-matrix.md</a>).</td>
+<td>Усі гіпотези вище потрібно перевірити на користувачах (хоча б швидкі інтерв&#39;ю й тест прототипу), перш ніж вважати їх підтвердженими.</td>
+<td>усі розділи</td>
+</tr>
+</tbody></table></div>
+<h3>Відкриті питання</h3>
+<ul>
+<li>Сервіс і модель для розбору доказів, поріг впевненості для авто-підтвердження, розмір вибірки для аудиту, юридична оцінка обробки особистих даних із чеків (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
+<li>Назва продукту: репо вже <code>coursure</code>, а в навігаторі й на старті «Чесний курс» (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
+<li>Метрики успіху не визначені (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
+</ul>
+
+<h2 id="screens">Скріни публічних сторінок</h2>
+<p>Усі скріни зроблені без входу в акаунти. Імена авторів відгуків закриті. Скріни з власного акаунта в дослідженні не використані.</p>
+<div class="gallery">
+<figure><a href="screens/04-vidhuk-first-mobile.png"><img src="screens/04-vidhuk-first-mobile.png" alt="vidhuk.ua, перший екран, мобільний" loading="lazy"></a><figcaption>vidhuk.ua, перший екран, мобільний</figcaption></figure>
+<figure><a href="screens/04-vidhuk-first-desktop.png"><img src="screens/04-vidhuk-first-desktop.png" alt="vidhuk.ua, перший екран, десктоп" loading="lazy"></a><figcaption>vidhuk.ua, перший екран, десктоп</figcaption></figure>
+<figure><a href="screens/04-vidhuk-write-desktop.png"><img src="screens/04-vidhuk-write-desktop.png" alt="vidhuk.ua, форма «Новий відгук»" loading="lazy"></a><figcaption>vidhuk.ua, форма «Новий відгук»</figcaption></figure>
+<figure><a href="screens/04-dou-first-mobile.png"><img src="screens/04-dou-first-mobile.png" alt="DOU, відгуки компанії, мобільний (імена закриті)" loading="lazy"></a><figcaption>DOU, відгуки компанії, мобільний (імена закриті)</figcaption></figure>
+<figure><a href="screens/04-dou-first-desktop.png"><img src="screens/04-dou-first-desktop.png" alt="DOU, відгуки компанії, десктоп (імена закриті)" loading="lazy"></a><figcaption>DOU, відгуки компанії, десктоп (імена закриті)</figcaption></figure>
+<figure><a href="screens/04-rmp-first-mobile.png"><img src="screens/04-rmp-first-mobile.png" alt="Rate My Professors, мобільний (імена закриті)" loading="lazy"></a><figcaption>Rate My Professors, мобільний (імена закриті)</figcaption></figure>
+<figure><a href="screens/04-rmp-first-desktop.png"><img src="screens/04-rmp-first-desktop.png" alt="Rate My Professors, десктоп (імена закриті)" loading="lazy"></a><figcaption>Rate My Professors, десктоп (імена закриті)</figcaption></figure>
+<figure><a href="screens/04-coursereport-first-mobile.png"><img src="screens/04-coursereport-first-mobile.png" alt="Course Report, мобільний" loading="lazy"></a><figcaption>Course Report, мобільний</figcaption></figure>
+<figure><a href="screens/04-coursereport-first-desktop.png"><img src="screens/04-coursereport-first-desktop.png" alt="Course Report, десктоп" loading="lazy"></a><figcaption>Course Report, десктоп</figcaption></figure>
+<figure><a href="screens/04-coursereport-write-desktop.png"><img src="screens/04-coursereport-write-desktop.png" alt="Course Report, форма відгуку" loading="lazy"></a><figcaption>Course Report, форма відгуку</figcaption></figure>
+<figure><a href="screens/04-switchup-first-mobile.png"><img src="screens/04-switchup-first-mobile.png" alt="SwitchUp, мобільний" loading="lazy"></a><figcaption>SwitchUp, мобільний</figcaption></figure>
+<figure><a href="screens/04-switchup-first-desktop.png"><img src="screens/04-switchup-first-desktop.png" alt="SwitchUp, десктоп" loading="lazy"></a><figcaption>SwitchUp, десктоп</figcaption></figure>
+<figure><a href="screens/04-switchup-write-desktop.png"><img src="screens/04-switchup-write-desktop.png" alt="SwitchUp, форма відгуку" loading="lazy"></a><figcaption>SwitchUp, форма відгуку</figcaption></figure>
+<figure><a href="screens/05-steam-reviews-desktop.png"><img src="screens/05-steam-reviews-desktop.png" alt="Steam, відгуки (ім’я автора закрито)" loading="lazy"></a><figcaption>Steam, відгуки (ім’я автора закрито)</figcaption></figure>
+</div>
+</main>
+<script src="../_nav/nav.js" data-root="../"></script>
+</body>
+</html>
