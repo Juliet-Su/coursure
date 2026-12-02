@@ -32,6 +32,16 @@ code{background:var(--panel);padding:1px 6px;border-radius:4px;font-size:.9em}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 figure img{display:block;width:100%;height:220px;object-fit:cover;object-position:top}
 figcaption{padding:8px 10px;font-size:.82rem;color:var(--muted)}
+table.score th:not(:first-child),table.score td.s{text-align:center}
+table.score td.s{font-weight:600;color:#fff}
+table.score .s1{background:#7a2e3a}
+table.score .s2{background:#80502b}
+table.score .s3{background:#6e6329}
+table.score .s4{background:#3a6a3d}
+table.score .s5{background:#2a7a4a}
+table.score .s0{background:#222733;color:#9aa1ae;font-weight:400}
+table.score td.avg:first-child{text-align:left;font-size:.88rem}
+table.score .avg{background:#151820;font-size:1rem}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0 8px}
 .col h3{margin:0 0 14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 14px}
@@ -153,7 +163,92 @@ figcaption{padding:8px 10px;font-size:.82rem;color:var(--muted)}
 <p><strong>Довіра: підтвердження, що відгук написав справжній учасник.</strong> Людина не бачить, чи відгук написав той, хто справді заплатив і пройшов курс, а не автор курсу, його друзі чи випадковий «Гість».</p>
 <p>Чому цей вимір найслабший: із п&#39;яти конкурентів перевірка автора є лише в Course Report («Verified via LinkedIn»); у vidhuk.ua автори «Гість», у SwitchUp статус студента заявлений самим автором, у DOU підтверджується акаунт, а не участь у курсі (<a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="screens/04-vidhuk-first-desktop.png">скрін vidhuk.ua</a>, <a href="screens/04-coursereport-first-desktop.png">скрін Course Report</a>, <a href="screens/04-switchup-write-desktop.png">скрін форми SwitchUp</a>).</p>
 <h3>Результат оцінки (8 критеріїв, шкала 1–5)</h3>
-<p>Steam 4.4, Airbnb 4.3 (6 із 8 критеріїв), Booking.com 3.8, Course Report 3.8, Amazon 3.4 (7 із 8). Оцінки суб&#39;єктивні: це інтерпретація відкритих джерел (<a href="notes/05-benchmark.md">05-benchmark.md</a>). Стан Steam підтверджений скріном (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); для Booking.com, Airbnb і Amazon використано довідкові сторінки, а не самі сторінки відгуків (дані зі сторінок відгуків не підтверджені).</p>
+<p>Шкала: 1 = немає, 3 = частково чи слабко, 5 = зроблено повністю й видно читачу. «н/д» = у відкритих джерелах підстав для оцінки немає.</p>
+<div class="tw"><table class="score">
+<thead>
+<tr>
+<th>Критерій</th>
+<th>Steam</th>
+<th>Airbnb</th>
+<th>Booking.com</th>
+<th>Course Report</th>
+<th>Amazon</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1. Доказ участі до публікації</td>
+<td class="s s4">4</td>
+<td class="s s5">5</td>
+<td class="s s5">5</td>
+<td class="s s3">3</td>
+<td class="s s3">3</td>
+</tr>
+<tr>
+<td>C2. Доказ видно біля відгуку</td>
+<td class="s s5">5</td>
+<td class="s s4">4</td>
+<td class="s s3">3</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+</tr>
+<tr>
+<td>C3. Що не потрапляє в бал</td>
+<td class="s s5">5</td>
+<td class="s s0">н/д</td>
+<td class="s s3">3</td>
+<td class="s s4">4</td>
+<td class="s s0">н/д</td>
+</tr>
+<tr>
+<td>C4. Розкриття стимулу й зв&#39;язку</td>
+<td class="s s4">4</td>
+<td class="s s0">н/д</td>
+<td class="s s3">3</td>
+<td class="s s3">3</td>
+<td class="s s4">4</td>
+</tr>
+<tr>
+<td>C5. Незалежність від продавця</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+<td class="s s5">5</td>
+<td class="s s4">4</td>
+</tr>
+<tr>
+<td>C6. Один автор, один відгук</td>
+<td class="s s3">3</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+<td class="s s3">3</td>
+<td class="s s3">3</td>
+</tr>
+<tr>
+<td>C7. Прив&#39;язка до часу участі</td>
+<td class="s s5">5</td>
+<td class="s s5">5</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+<td class="s s2">2</td>
+</tr>
+<tr>
+<td>C8. Публічні правила перевірки</td>
+<td class="s s5">5</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+<td class="s s4">4</td>
+</tr>
+<tr>
+<td class="s avg"><strong>Середнє</strong></td>
+<td class="s avg"><strong>4.4</strong></td>
+<td class="s avg"><strong>4.3</strong> (6 із 8)</td>
+<td class="s avg"><strong>3.8</strong></td>
+<td class="s avg"><strong>3.8</strong></td>
+<td class="s avg"><strong>3.4</strong> (7 із 8)</td>
+</tr>
+</tbody></table></div>
+<p>Оцінки суб&#39;єктивні: це інтерпретація відкритих джерел. Підстави й посилання для кожної оцінки: <a href="notes/05-benchmark.md">05-benchmark.md</a>. Стан Steam підтверджений скріном (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); для Booking.com, Airbnb і Amazon використано довідкові сторінки, а не самі сторінки відгуків (дані зі сторінок відгуків не підтверджені). Середнє Airbnb та Amazon рахується за наявними критеріями, тому порівнювати його з іншими обережно.</p>
 <h3>Топ-3 механізми для MVP</h3>
 <ol>
 <li><strong>Контекст досвіду біля кожного відгуку</strong> (Steam, Course Report, Airbnb). У Steam біля відгуку «hrs on record» і дата (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); у Course Report «Verified via LinkedIn», роль і рік (<a href="screens/04-coursereport-first-desktop.png">скрін</a>); Airbnb показує місто, дату й тривалість поїздки (<a href="https://www.airbnb.com/help/article/13">Airbnb Help</a>). Для нас: «підтверджений учасник», дата проходження.</li>
