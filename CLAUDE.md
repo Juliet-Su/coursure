@@ -99,3 +99,5 @@
 
 ## Структура репо
 Теки створюються тоді, коли вони потрібні. Зараз: `_nav/` (навігатор), `research/`, `research/screens/`. Файл `.nojekyll` у корені обов'язковий: без нього GitHub Pages не віддає теки з підкресленням на початку.
+
+Репо: https://github.com/Juliet-Su/chesnyi-kurs · Сайт: https://juliet-su.github.io/chesnyi-kurs/

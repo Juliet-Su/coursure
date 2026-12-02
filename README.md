@@ -18,3 +18,5 @@
 - [research/screens/](research/screens/) — екрани
 
 Тут з'являтимуться посилання на нові артефакти репо.
+
+Репо: https://github.com/Juliet-Su/chesnyi-kurs · Сайт: https://juliet-su.github.io/chesnyi-kurs/
