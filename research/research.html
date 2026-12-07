@@ -9,24 +9,7 @@
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;max-width:1340px;margin:0 auto;padding:40px 28px 80px}
-main{min-width:0;grid-column:1;grid-row:1}
-.rnav{grid-column:2;grid-row:1;align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;font-size:.88rem}
-.rdd{background:#fff;border:1px solid var(--line);border-radius:10px}
-.rdd summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;flex-direction:column;gap:1px;position:relative;padding-right:34px}
-.rdd summary::-webkit-details-marker{display:none}
-.rdd summary::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
-.rdd[open] summary::after{transform:translateY(-20%) rotate(225deg)}
-.rdd-k{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.rdd-cur{font-weight:600;color:#0f1217}
-#rlist{border-top:1px solid var(--line);padding:6px 6px 8px}
-#rlist a{display:block;padding:4px 8px;border-radius:6px;color:var(--text);line-height:1.35}
-#rlist a:hover{background:var(--panel);text-decoration:none}
-#rlist a.r1{font-weight:600;margin-top:6px}
-#rlist a.r2{padding-left:20px;color:var(--muted);font-size:.84rem}
-#rlist a.on{background:#e6eefc;color:#1d4fa3}
-.rdd-foot{border-top:1px solid var(--line);padding:8px 14px;color:var(--muted);font-size:.8rem}
-@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}.rnav{grid-column:1;grid-row:1;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:0 0 8px;max-height:100vh}.rdd{box-shadow:0 2px 8px rgba(0,0,0,.06)}main{grid-row:2}#rlist{max-height:60vh;overflow-y:auto}}
+main{max-width:1040px;margin:0 auto;padding:40px 28px 80px}
 h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
 h2{font-size:1.5rem;margin:56px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
 h3{font-size:1.1rem;margin:28px 0 10px}
@@ -69,20 +52,11 @@ td.con{border-left:3px solid #d9707f}
 .card h4{margin:0 0 8px;font-size:1.05rem;color:#0f1217}
 .card p{margin:0;max-width:none;color:#3a404b;font-size:.95rem}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
-@media(max-width:700px){.layout{padding:0 16px 60px}h1{font-size:1.6rem}}
+@media(max-width:700px){main{padding:24px 16px 60px}h1{font-size:1.6rem}}
 h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
-@media(max-width:1100px){h2,h3,h4{scroll-margin-top:84px}}
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="rnav">
-<details class="rdd" id="rdd" open>
-<summary><span class="rdd-k">Кроки ресерчу</span><span class="rdd-cur" id="rdd-cur">Звідки дані</span></summary>
-<nav id="rlist" aria-label="Кроки ресерчу"></nav>
-<div class="rdd-foot">Повний текст: <a href="research.md">research.md</a></div>
-</details>
-</aside>
 <main>
 <h1>Дослідження: Чесний курс</h1>
 <p><strong>Ключова задача:</strong> людина, яка вже вибрала курс і сумнівається, чи він вартий своєї ціни, має за кілька хвилин зрозуміти це зі слів тих, хто його проходив (<a href="../CLAUDE.md">CLAUDE.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a>).</p>
@@ -149,7 +123,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 </tr>
 </tbody></table></div>
 <p>Trustpilot, Glassdoor і Udemy віддали автоматичному браузеру 403, їх не обходив, тому з софт-групи пройшов тільки Rate My Professors.</p>
-<h3>Матриця</h3>
+<h3 id="matrix">Матриця</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -234,11 +208,11 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 <td>Не бачив правила. Форма вимагає ім&#39;я, email, текст від 250 знаків і три оцінки: загальну, «Curriculum», «Job support» (<a href="screens/04-switchup-write-desktop.png">скрін</a>).</td>
 </tr>
 </tbody></table></div>
-<div class="cols"><div class="col"><h3>Три спільні патерни ринку</h3><div class="card"><h4>Бал і кількість відгуків угорі</h4><p>Чотири з п&#39;яти (vidhuk.ua, Rate My Professors, Course Report, SwitchUp) починають із середньої оцінки та числа відгуків; DOU показує лише кількість («23 відгуки»).</p></div><div class="card"><h4>Читати можна без входу, писати з акаунтом і з порогом</h4><p>На всіх п&#39;яти відгуки видно без входу. Форма на vidhuk.ua просить заголовок від 10 знаків і текст від 100, у SwitchUp текст від 250 знаків, у Course Report обов&#39;язковий вхід.</p></div><div class="card"><h4>Кнопка «написати відгук» завжди на видноті</h4><p>У шапці vidhuk.ua, біля балу на Rate My Professors, на сторінці Course Report і SwitchUp, плашка в DOU. Читачі водночас є потенційними авторами.</p></div></div><div class="col"><h3>Три відмінності</h3><div class="card"><h4>Підтвердження автора</h4><p>Course Report показує «Verified via LinkedIn» й виключає заявки з балу. SwitchUp довіряє слову автора. vidhuk.ua анонімізує авторів як «Гість». DOU підтверджує акаунт, а не участь у курсі.</p></div><div class="card"><h4>Структура відгуку</h4><p>SwitchUp просить оцінки за категоріями (загальна, програма, підтримка з працевлаштуванням). vidhuk.ua пропонує вільний текст із необов&#39;язковими «плюсами й мінусами». DOU має довгі авторські розповіді без оцінок, які я помітив. Rate My Professors поєднує оцінку, складність і «would take again».</p></div><div class="card"><h4>Що стоїть поруч із відгуками</h4><p>Course Report і SwitchUp показують факти про школу (напрями, тривалість), vidhuk.ua і DOU не показують фактів про курс. Жоден не зіставляє заявлене з відгуками явно.</p></div></div></div>
+<div class="cols"><div class="col"><h3 id="market-patterns">Три спільні патерни ринку</h3><div class="card"><h4>Бал і кількість відгуків угорі</h4><p>Чотири з п&#39;яти (vidhuk.ua, Rate My Professors, Course Report, SwitchUp) починають із середньої оцінки та числа відгуків; DOU показує лише кількість («23 відгуки»).</p></div><div class="card"><h4>Читати можна без входу, писати з акаунтом і з порогом</h4><p>На всіх п&#39;яти відгуки видно без входу. Форма на vidhuk.ua просить заголовок від 10 знаків і текст від 100, у SwitchUp текст від 250 знаків, у Course Report обов&#39;язковий вхід.</p></div><div class="card"><h4>Кнопка «написати відгук» завжди на видноті</h4><p>У шапці vidhuk.ua, біля балу на Rate My Professors, на сторінці Course Report і SwitchUp, плашка в DOU. Читачі водночас є потенційними авторами.</p></div></div><div class="col"><h3 id="differences">Три відмінності</h3><div class="card"><h4>Підтвердження автора</h4><p>Course Report показує «Verified via LinkedIn» й виключає заявки з балу. SwitchUp довіряє слову автора. vidhuk.ua анонімізує авторів як «Гість». DOU підтверджує акаунт, а не участь у курсі.</p></div><div class="card"><h4>Структура відгуку</h4><p>SwitchUp просить оцінки за категоріями (загальна, програма, підтримка з працевлаштуванням). vidhuk.ua пропонує вільний текст із необов&#39;язковими «плюсами й мінусами». DOU має довгі авторські розповіді без оцінок, які я помітив. Rate My Professors поєднує оцінку, складність і «would take again».</p></div><div class="card"><h4>Що стоїть поруч із відгуками</h4><p>Course Report і SwitchUp показують факти про школу (напрями, тривалість), vidhuk.ua і DOU не показують фактів про курс. Жоден не зіставляє заявлене з відгуками явно.</p></div></div></div>
 
 
 <h2 id="benchmark">2. БЕНЧМАРК</h2>
-<h3>Вимір</h3>
+<h3 id="dimension">Вимір</h3>
 <p><strong>Довіра: підтвердження, що відгук написав справжній учасник.</strong> Людина не бачить, чи відгук написав той, хто справді заплатив і пройшов курс, а не автор курсу, його друзі чи випадковий «Гість».</p>
 <p>Чому цей вимір найслабший: перевірка автора є лише в Course Report.</p>
 <div class="tw"><table>
@@ -275,7 +249,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 <td><a href="screens/04-switchup-write-desktop.png">скрін форми</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a></td>
 </tr>
 </tbody></table></div>
-<h3>Результат оцінки (8 критеріїв, шкала 1–5)</h3>
+<h3 id="scores">Результат оцінки (8 критеріїв, шкала 1–5)</h3>
 <p>Шкала: 1 = немає, 3 = частково чи слабко, 5 = зроблено повністю й видно читачу. «н/д» = у відкритих джерелах підстав для оцінки немає.</p>
 <div class="tw"><table class="score">
 <thead>
@@ -362,7 +336,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 </tr>
 </tbody></table></div>
 <p>Оцінки суб&#39;єктивні: це інтерпретація відкритих джерел. Підстави й посилання для кожної оцінки: <a href="notes/05-benchmark.md">05-benchmark.md</a>. Стан Steam підтверджений скріном (<a href="screens/05-steam-reviews-desktop.png">скрін</a>); для Booking.com, Airbnb і Amazon використано довідкові сторінки, а не самі сторінки відгуків (дані зі сторінок відгуків не підтверджені). Середнє Airbnb та Amazon рахується за наявними критеріями, тому порівнювати його з іншими обережно.</p>
-<h3>Топ-3 механізми для MVP</h3>
+<h3 id="top3">Топ-3 механізми для MVP</h3>
 <div class="tw"><table class="num">
 <thead>
 <tr>
@@ -392,7 +366,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 </tr>
 </tbody></table></div>
 <p>Примітка. У <a href="notes/05-benchmark.md">05-benchmark.md</a> третім механізмом названо розкриття стимулу («безкоштовно чи за відгук»), але PM його відхилив: в українських реаліях курси за великі гроші майже не віддають безкоштовно чи за відгук (<a href="../CLAUDE.md">CLAUDE.md</a>). Тому замість нього тут механізм автоматичної перевірки, який випливає з рішення PM і з прикладу Amazon.</p>
-<h3>Один механізм, який не спрацює</h3>
+<h3 id="wont-work">Один механізм, який не спрацює</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -408,7 +382,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 
 <h2 id="patterns">3. ПАТЕРНИ</h2>
 <p><strong>Обраний патерн: П1, стрічка відгуків із підсумком угорі.</strong> Бал, кількість відгуків і розподіл оцінок угорі, нижче одна стрічка живих відгуків із фільтрами й сортуванням (<a href="notes/06-patterns.md">06-patterns.md</a>).</p>
-<h4>Чому саме він під наш контекст</h4>
+<h4 id="why-p1">Чому саме він під наш контекст</h4>
 <div class="tw"><table class="num">
 <thead>
 <tr>
@@ -433,7 +407,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 <td>Одна колонка, бал, фільтр «лише підтверджені» й сортування. Конкуренти на мобільному часто слабкі: у vidhuk.ua на першому екрані немає відгуків (<a href="screens/04-vidhuk-first-mobile.png">скрін</a>), у SwitchUp блок з оцінкою вилазить за край картки (<a href="screens/04-switchup-first-mobile.png">скрін</a>).</td>
 </tr>
 </tbody></table></div>
-<h4>Усі п&#39;ять патернів поруч</h4>
+<h4 id="all-patterns">Усі п&#39;ять патернів поруч</h4>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -541,7 +515,7 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 <td>усі розділи</td>
 </tr>
 </tbody></table></div>
-<h3>Відкриті питання</h3>
+<h3 id="open-questions">Відкриті питання</h3>
 <ul>
 <li>Сервіс і модель для розбору доказів, поріг впевненості для авто-підтвердження, розмір вибірки для аудиту, юридична оцінка обробки особистих даних із чеків (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
 <li>Назва продукту: репо вже <code>coursure</code>, а в навігаторі й на старті «Чесний курс» (<a href="../CLAUDE.md">CLAUDE.md</a>).</li>
@@ -567,33 +541,6 @@ h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
 <figure><a href="screens/05-steam-reviews-desktop.png"><img src="screens/05-steam-reviews-desktop.png" alt="Steam, відгуки (ім’я автора закрито)" loading="lazy"></a><figcaption>Steam, відгуки (ім’я автора закрито)</figcaption></figure>
 </div>
 </main>
-</div>
-<script>
-(function(){
-  var main=document.querySelector('main'),list=document.getElementById('rlist'),cur=document.getElementById('rdd-cur'),dd=document.getElementById('rdd');
-  var label={sources:'Звідки дані',competitors:'1. Конкуренти',benchmark:'2. Бенчмарк',patterns:'3. Патерни',conclusions:'4. Висновки',screens:'Скріни'};
-  var heads=[].slice.call(main.querySelectorAll('h2[id],h3,h4')).filter(function(h){return !h.closest('.card')});
-  var groups=[],g=null,n=0;
-  heads.forEach(function(h){
-    if(h.tagName==='H2'){g={h:h,t:label[h.id]||h.textContent,subs:[]};groups.push(g);}
-    else if(g){if(!h.id)h.id='s'+(++n);g.subs.push(h);}
-  });
-  var links=[];
-  groups.forEach(function(gr){
-    var a=document.createElement('a');a.href='#'+gr.h.id;a.textContent=gr.t;a.className='r1';list.appendChild(a);links.push([gr.h,a,gr.t]);
-    gr.subs.forEach(function(s){var b=document.createElement('a');b.href='#'+s.id;b.textContent=s.textContent;b.className='r2';list.appendChild(b);links.push([s,b,gr.t]);});
-  });
-  list.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<=1100)dd.open=false;});
-  if(window.innerWidth<=1100)dd.open=false;
-  function spy(){
-    var act=links[0];
-    links.forEach(function(l){if(l[0].getBoundingClientRect().top<120)act=l;});
-    links.forEach(function(l){l[1].classList.toggle('on',l===act);});
-    cur.textContent=act[2];
-  }
-  addEventListener('scroll',spy,{passive:true});spy();
-})();
-</script>
 <script src="../_nav/nav.js" data-root="../"></script>
 </body>
 </html>
