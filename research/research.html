@@ -9,7 +9,24 @@
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:0 auto;padding:40px 28px 80px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;max-width:1340px;margin:0 auto;padding:40px 28px 80px}
+main{min-width:0;grid-column:1;grid-row:1}
+.rnav{grid-column:2;grid-row:1;align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;font-size:.88rem}
+.rdd{background:#fff;border:1px solid var(--line);border-radius:10px}
+.rdd summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;flex-direction:column;gap:1px;position:relative;padding-right:34px}
+.rdd summary::-webkit-details-marker{display:none}
+.rdd summary::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.rdd[open] summary::after{transform:translateY(-20%) rotate(225deg)}
+.rdd-k{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rdd-cur{font-weight:600;color:#0f1217}
+#rlist{border-top:1px solid var(--line);padding:6px 6px 8px}
+#rlist a{display:block;padding:4px 8px;border-radius:6px;color:var(--text);line-height:1.35}
+#rlist a:hover{background:var(--panel);text-decoration:none}
+#rlist a.r1{font-weight:600;margin-top:6px}
+#rlist a.r2{padding-left:20px;color:var(--muted);font-size:.84rem}
+#rlist a.on{background:#e6eefc;color:#1d4fa3}
+.rdd-foot{border-top:1px solid var(--line);padding:8px 14px;color:var(--muted);font-size:.8rem}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}.rnav{grid-column:1;grid-row:1;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:0 0 8px;max-height:100vh}.rdd{box-shadow:0 2px 8px rgba(0,0,0,.06)}main{grid-row:2}#rlist{max-height:60vh;overflow-y:auto}}
 h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
 h2{font-size:1.5rem;margin:56px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
 h3{font-size:1.1rem;margin:28px 0 10px}
@@ -52,15 +69,22 @@ td.con{border-left:3px solid #d9707f}
 .card h4{margin:0 0 8px;font-size:1.05rem;color:#0f1217}
 .card p{margin:0;max-width:none;color:#3a404b;font-size:.95rem}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
-@media(max-width:700px){main{padding:24px 16px 60px}h1{font-size:1.6rem}}
+@media(max-width:700px){.layout{padding:0 16px 60px}h1{font-size:1.6rem}}
+h2{scroll-margin-top:16px}h3,h4{scroll-margin-top:16px}
+@media(max-width:1100px){h2,h3,h4{scroll-margin-top:84px}}
 </style>
 </head>
 <body>
+<div class="layout">
+<aside class="rnav">
+<details class="rdd" id="rdd" open>
+<summary><span class="rdd-k">Кроки ресерчу</span><span class="rdd-cur" id="rdd-cur">Звідки дані</span></summary>
+<nav id="rlist" aria-label="Кроки ресерчу"></nav>
+<div class="rdd-foot">Повний текст: <a href="research.md">research.md</a></div>
+</details>
+</aside>
 <main>
 <h1>Дослідження: Чесний курс</h1>
-<p class="lead">Зведення кроків 03–06. Повний текст із джерелами: <a href="research.md">research.md</a>.</p>
-<nav class="toc"><a href="#competitors">Конкуренти</a><a href="#benchmark">Бенчмарк</a><a href="#patterns">Патерни</a><a href="#conclusions">Висновки</a><a href="#screens">Скріни</a></nav>
-<p>Зведення кроків 03–06 з <code>research/notes/</code>. Дата збору матеріалу: 2026-12-02.</p>
 <p><strong>Ключова задача:</strong> людина, яка вже вибрала курс і сумнівається, чи він вартий своєї ціни, має за кілька хвилин зрозуміти це зі слів тих, хто його проходив (<a href="../CLAUDE.md">CLAUDE.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a>).</p>
 <h2 id="sources">Звідки дані</h2>
 <div class="tw"><table>
@@ -126,8 +150,6 @@ td.con{border-left:3px solid #d9707f}
 </tbody></table></div>
 <p>Trustpilot, Glassdoor і Udemy віддали автоматичному браузеру 403, їх не обходив, тому з софт-групи пройшов тільки Rate My Professors.</p>
 <h3>Матриця</h3>
-<p>Посилання «скрін» ведуть на файли в <code>research/screens/</code>.</p>
-<p>Перші п&#39;ять рядків — осі з брифу, останні чотири (з позначкою «наша вісь») — осі під наш продукт.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -455,7 +477,6 @@ td.con{border-left:3px solid #d9707f}
 <p>Джерело таблиці: <a href="notes/06-patterns.md">06-patterns.md</a>. Приклади П2 (Amazon «Customers say»), П5 (Rotten Tomatoes) та оцінок за категоріями в готельних сервісах узято із загального знання, перевірки в цьому дослідженні немає: дані не підтверджені.</p>
 
 <h2 id="conclusions">4. ВИСНОВКИ</h2>
-<p>Для кожної прогалини: гіпотеза (не перевірена на користувачах) і розділ вище, з якого вона випливає.</p>
 <div class="tw"><table class="num">
 <thead>
 <tr>
@@ -546,6 +567,33 @@ td.con{border-left:3px solid #d9707f}
 <figure><a href="screens/05-steam-reviews-desktop.png"><img src="screens/05-steam-reviews-desktop.png" alt="Steam, відгуки (ім’я автора закрито)" loading="lazy"></a><figcaption>Steam, відгуки (ім’я автора закрито)</figcaption></figure>
 </div>
 </main>
+</div>
+<script>
+(function(){
+  var main=document.querySelector('main'),list=document.getElementById('rlist'),cur=document.getElementById('rdd-cur'),dd=document.getElementById('rdd');
+  var label={sources:'Звідки дані',competitors:'1. Конкуренти',benchmark:'2. Бенчмарк',patterns:'3. Патерни',conclusions:'4. Висновки',screens:'Скріни'};
+  var heads=[].slice.call(main.querySelectorAll('h2[id],h3,h4')).filter(function(h){return !h.closest('.card')});
+  var groups=[],g=null,n=0;
+  heads.forEach(function(h){
+    if(h.tagName==='H2'){g={h:h,t:label[h.id]||h.textContent,subs:[]};groups.push(g);}
+    else if(g){if(!h.id)h.id='s'+(++n);g.subs.push(h);}
+  });
+  var links=[];
+  groups.forEach(function(gr){
+    var a=document.createElement('a');a.href='#'+gr.h.id;a.textContent=gr.t;a.className='r1';list.appendChild(a);links.push([gr.h,a,gr.t]);
+    gr.subs.forEach(function(s){var b=document.createElement('a');b.href='#'+s.id;b.textContent=s.textContent;b.className='r2';list.appendChild(b);links.push([s,b,gr.t]);});
+  });
+  list.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<=1100)dd.open=false;});
+  if(window.innerWidth<=1100)dd.open=false;
+  function spy(){
+    var act=links[0];
+    links.forEach(function(l){if(l[0].getBoundingClientRect().top<120)act=l;});
+    links.forEach(function(l){l[1].classList.toggle('on',l===act);});
+    cur.textContent=act[2];
+  }
+  addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
 <script src="../_nav/nav.js" data-root="../"></script>
 </body>
 </html>
