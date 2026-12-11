@@ -20,6 +20,7 @@
 - [research/notes/04-matrix.md](research/notes/04-matrix.md) — матриця п'яти конкурентів (скріни в research/screens/)
 - [research/notes/05-benchmark.md](research/notes/05-benchmark.md) — бенчмарк: підтвердження, що відгук від справжнього учасника
 - [research/notes/06-patterns.md](research/notes/06-patterns.md) — п'ять UX-патернів для ключової задачі й вибір
+- [research/notes/people.md](research/notes/people.md) — що research.md каже про людей і чого ми про них не знаємо
 - [research/research.md](research/research.md) і [research/research.html](research/research.html) — зведення кроків 03–06: конкуренти, бенчмарк, патерни, висновки
 
 Тут з'являтимуться посилання на нові артефакти репо.
