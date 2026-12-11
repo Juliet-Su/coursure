@@ -22,6 +22,7 @@
 - [research/notes/06-patterns.md](research/notes/06-patterns.md) — п'ять UX-патернів для ключової задачі й вибір
 - [research/notes/people.md](research/notes/people.md) — люди: факти з research.md і з відгуків на DOU та vidhuk.ua, чого ми не знаємо
 - [research/notes/certificates.md](research/notes/certificates.md) — які школи мають публічні сторінки сертифікатів
+- [personas.md](personas.md) — персони (реєстр; primary: П1 «Новачок, що купує обіцянку роботи»)
 - [research/research.md](research/research.md) і [research/research.html](research/research.html) — зведення кроків 03–06: конкуренти, бенчмарк, патерни, висновки
 
 Тут з'являтимуться посилання на нові артефакти репо.
